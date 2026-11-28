@@ -1,0 +1,18 @@
+{
+  "account": "paper",
+  "state_dir": "./state",
+  "max_order_qty": 5,
+  "max_reprices": 0,
+  "strategy": {
+    "name": "example_fixed_one",
+    "params": {"qty": 1}
+  },
+  "broker": {
+    "kind": "paper",
+    "url": "http://127.0.0.1:8888",
+    "token_file": "/path/to/token"
+  },
+  "paper_quotes": {
+    "US.SPY261218C700000": {"bid": 3.60, "ask": 3.80}
+  }
+}
