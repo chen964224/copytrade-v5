@@ -82,3 +82,13 @@
 
 每条修复都要求：隔离用例先复现、修完全量回归通过、生产回读确认。
 本仓库 `tools/nav_health_check.py` 是第 9 条哨兵的通用版本（只读，两份 JSON 对比）。
+
+## 附：本仓库新增的两个通用工具
+
+- `tools/nav_publish.py`：把解码后的季度表变成发布净值；内含上述 1–4 条的判定
+  （同季度可刷新、旧页签保留原季度、已平笔数不得倒退、缺 P/L 拒发）。
+- `tools/nav_health_check.py`：只读对比"发布净值 vs 表内已平笔数 / 是否停更"。
+- `tools/manual_fill_reconciler.py`：按日水位补录手工成交（含买回一次性抵扣、
+  多轮次跳过、历史成交按轮次开仓时间过滤），`--apply` 前检查引擎锁并备份。
+
+用例见 `tests/test_tools_nav_and_recon.py`（13 条）。
